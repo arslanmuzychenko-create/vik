@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Письмо для Вики 💌</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
+body,html{width:100%;height:100%;overflow:hidden;font-family:sans-serif;background:#000}
+#s1{width:100%;height:100%;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffe6ee,#ffd1dc);padding:20px;text-align:center}
+.card{background:#fff;padding:32px 24px;border-radius:24px;box-shadow:0 12px 35px rgba(255,105,135,.25);max-width:340px;width:100%}
+.btn{background:linear-gradient(45deg,#ff4d79,#ff758f);color:#fff;border:none;padding:14px 28px;font-size:16px;font-weight:700;border-radius:50px;cursor:pointer;margin-top:20px}
+#s2,#s4{display:none;position:fixed;inset:0;background:#000;font-family:monospace;overflow:hidden}
+.eye{position:absolute;display:flex;flex-direction:column;align-items:center;color:#fff;font-size:20px;font-weight:700;animation:sh .12s infinite}
+@keyframes sh{0%{transform:translate(2px,1px)}50%{transform:translate(-2px,-2px)}100%{transform:translate(1px,-1px)}}
+#s3,#s5,#s6{display:none;position:fixed;inset:0;background:#000;color:#fff;justify-content:center;align-items:center;flex-direction:column;font-family:monospace}
+.sp{width:28px;height:28px;border:3px solid #444;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;margin-bottom:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#s4{color:#0f4;font-size:12px;padding:12px;line-height:1.35}
+#s7{display:none;position:fixed;inset:0;background:#00a;color:#fff;font-family:monospace;padding:16px;flex-direction:column;justify-content:center;align-items:center}
+.hd{background:#fff;color:#00a;font-weight:700;padding:4px 12px;font-size:16px;margin-bottom:14px}
+.tx{font-size:13px;line-height:1.45;max-width:420px;text-align:justify;margin-bottom:16px}
+.row{display:flex;gap:8px;width:100%;max-width:340px;margin-top:8px}
+#inp{flex:1;background:#005;border:2px solid #fff;color:#fff;font-family:monospace;font-size:16px;padding:8px}
+#ok{background:#ccc;color:#000;border:2px solid #fff;font-family:monospace;font-weight:700;padding:8px 14px}
+#al{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#a00;color:#fff;border:3px solid #fff;padding:18px;width:85%;max-width:320px;text-align:center;font-family:monospace;font-weight:700;z-index:50}
+</style>
+</head>
+<body>
+<audio id="au" src="sound.mp3" preload="auto"></audio>
+<div id="s1"><div class="card"><div style="font-size:50px">💌</div><h2 style="color:#d6336c;margin:10px 0">Вика, это для тебя</h2><p style="color:#7a495a;font-size:15px">Я подготовил для тебя кое-что особенное ✨</p><button class="btn" id="go">Открыть письмо</button></div></div>
+<div id="s2"></div>
+<div id="s3"><div class="sp"></div><div>Loading...</div></div>
+<div id="s4"></div>
+<div id="s5"><pre style="font-size:13px;line-height:13px">   ██████   
+ ██      ██ 
+██ ██  ██ ██
+██ ██  ██ ██
+██  ████  ██
+ ██ ████ ██ 
+   ██████   </pre></div>
+<div id="s6"><div style="font-size:80px;font-weight:700">404</div><div>page not found</div></div>
+<div id="s7"><div class="hd">Ваши файлы зашифрованы!</div><div class="tx">УПС! Вы подверглись хакерской атаке, и все фото, переписки и файлы зашифрованы! Любая попытка закрыть окно приведёт к удалению данных. У вас 48 часов, чтобы ввести ключ.</div><div style="color:#ff5;font-weight:700">Введите код разблокировки:</div><div class="row" id="rw"><input id="inp" placeholder="Введи ключ..."><button id="ok">Ввод</button></div></div>
+<div id="al"><div id="am"></div><button id="ac" style="margin-top:12px;padding:6px 16px;font-weight:700">OK</button></div>
+<script>
+const g=id=>document.getElementById(id);
+const eye='<svg width="64" height="34" viewBox="0 0 100 55" fill="none" stroke="#fff" stroke-width="5"><path d="M5 27.5C20 5 80 5 95 27.5C80 50 20 50 5 27.5Z"/><circle cx="50" cy="27.5" r="13" fill="#fff"/><circle cx="50" cy="27.5" r="5" fill="#000"/></svg>';
+function syn(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),v=c.createGain();o.type='sawtooth';o.frequency.value=95;v.gain.setValueAtTime(.2,c.currentTime);v.gain.exponentialRampToValueAtTime(.01,c.currentTime+5);o.connect(v);v.connect(c.destination);o.start();o.stop(c.currentTime+5)}catch(e){}}
+g('go').onclick=()=>{if(navigator.vibrate)navigator.vibrate([200,100,300]);const a=g('au');a.play().catch(syn);a.onerror=syn;g('s1').style.display='none';g('s2').style.display='block';[{t:'38%',l:'15%'},{t:'16%',l:'25%'},{t:'54%',l:'20%'},{t:'70%',l:'10%'},{t:'28%',l:'5%'}].forEach((p,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='eye';d.style.top=p.t;d.style.left=p.l;d.innerHTML=eye+'<div>ВАС ЗАМЕТИЛИ</div>';g('s2').appendChild(d)},i*240));setTimeout(()=>{g('s2').style.display='none';g('s3').style.display='flex'},1400);setTimeout(()=>{g('s3').style.display='none';g('s4').style.display='block';let k=0;const iv=setInterval(()=>{const d=document.createElement('div');d.textContent='Encrypting storage... ['+Math.random().toString(16).slice(2,8).toUpperCase()+']';g('s4').appendChild(d);if(++k>45)clearInterval(iv)},80)},2300);setTimeout(()=>{g('s4').style.display='none';g('s5').style.display='flex'},5600);setTimeout(()=>{g('s5').style.display='none';g('s6').style.display='flex'},7200);setTimeout(()=>{g('s6').style.display='none';g('s7').style.display='flex'},9000)};
+const msg=t=>{g('am').textContent=t;g('al').style.display='block'};
+g('ac').onclick=()=>g('al').style.display='none';
+g('s7').onclick=e=>{if(e.target.id==='s7'||e.target.className==='tx')msg('Замечена попытка обмануть систему!')};
+g('rw').onclick=e=>e.stopPropagation();
+g('ok').onclick=()=>{const v=g('inp').value.trim().toLowerCase();if(v==='люблю'||v==='love')g('s7').innerHTML='<div style="text-align:center;font-size:18px">❤️<br><br>Система разблокирована!<br>Это была шутка, Вика 😊<br>Я тебя очень люблю!</div>';else msg('Ошибка! Неверный код разблокировки.')};
+</script>
+</body>
+</html>
